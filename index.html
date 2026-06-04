@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Portal</title>
+</head>
+<body>
+
+    <h1>Software Developer</h1>
+
+    <p><b>Company:</b> Demo Technologies Pvt Ltd</p>
+    <p><b>Location:</b> Hyderabad</p>
+    <p><b>Experience:</b> 0-2 Years</p>
+    <p><b>Skills:</b> Java, SQL, HTML, CSS</p>
+
+    <h2>Apply Now</h2>
+
+    <input id="fullName" placeholder="Full Name"><br><br>
+
+    <input id="email" placeholder="Email Address"><br><br>
+
+    <input id="phoneNumber" placeholder="Phone Number"><br><br>
+
+    <input id="qualification" placeholder="Qualification"><br><br>
+
+    <input id="experience" placeholder="Years of Experience"><br><br>
+
+    <input id="skills" placeholder="Skills"><br><br>
+
+    <textarea id="coverLetter" placeholder="Cover Letter"></textarea><br><br>
+
+    <button onclick="applyJob()">Apply Now</button>
+
+    <p id="msg"></p>
+
+    <script>
+
+        const API_URL = "https://zwbv1f13o6.execute-api.ap-south-2.amazonaws.com";
+
+        async function applyJob() {
+
+            const application = {
+                fullName: document.getElementById("fullName").value,
+                email: document.getElementById("email").value,
+                phoneNumber: document.getElementById("phoneNumber").value,
+                qualification: document.getElementById("qualification").value,
+                experience: document.getElementById("experience").value,
+                skills: document.getElementById("skills").value,
+                coverLetter: document.getElementById("coverLetter").value
+            };
+
+            try {
+
+                const response = await fetch(API_URL + "/apply", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(application)
+                });
+
+                const result = await response.json();
+
+                document.getElementById("msg").innerText =
+                    "Application Submitted Successfully!";
+
+                console.log(result);
+
+            } catch (error) {
+
+                console.log(error);
+
+                document.getElementById("msg").innerText =
+                    "Application Submission Failed!";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
